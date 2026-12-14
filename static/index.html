@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creality CFS NFC Tools</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Creality CFS NFC Tools</h1>
+            <p class="subtitle">NFC Tag Manager für Filament-Spulen</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">NFC Reader:</span>
+                <span id="nfc-status" class="status-value disconnected">Getrennt</span>
+            </div>
+            <button id="btn-connect" class="btn btn-primary">Verbinden</button>
+            <button id="btn-disconnect" class="btn btn-secondary" style="display:none;">Trennen</button>
+        </div>
+
+        <div class="main-content">
+            <!-- Tag Reader Section -->
+            <section class="card">
+                <h2>📖 Tag Lesen</h2>
+                <div class="button-group">
+                    <button id="btn-read-tag" class="btn btn-success" disabled>Tag Lesen</button>
+                    <button id="btn-clear-read" class="btn btn-secondary">Lesung Löschen</button>
+                </div>
+                <div id="read-result" class="result-area" style="display:none;">
+                    <h3>Geleseine Daten:</h3>
+                    <pre id="read-data"></pre>
+                </div>
+            </section>
+
+            <!-- Tag Writer Section -->
+            <section class="card">
+                <h2>✍️ Tag Schreiben</h2>
+                <form id="write-form">
+                    <div class="form-group">
+                        <label for="tag-uid">Tag UID:</label>
+                        <input type="text" id="tag-uid" placeholder="z.B. 04A1B2C3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filament-type">Filament Typ:</label>
+                        <select id="filament-type">
+                            <option value="PLA">PLA</option>
+                            <option value="PETG">PETG</option>
+                            <option value="ABS">ABS</option>
+                            <option value="TPU">TPU</option>
+                            <option value="Nylon">Nylon</option>
+                            <option value="PC">PC</option>
+                            <option value="custom">Benutzerdefiniert...</option>
+                        </select>
+                        <input type="text" id="filament-custom" placeholder="Benutzerdefinierter Typ" style="display:none;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="color-hex">Farbe (Hex):</label>
+                        <div class="color-input-group">
+                            <input type="color" id="color-picker" value="#FF0000">
+                            <input type="text" id="color-hex" value="#FF0000" pattern="#[0-9A-Fa-f]{6}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vendor">Hersteller:</label>
+                        <input type="text" id="vendor" placeholder="z.B. Creality" value="Creality">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="spool-weight">Spulengewicht leer (g):</label>
+                        <input type="number" id="spool-weight" value="200" min="0" step="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batch-number">Chargen-/Seriennummer:</label>
+                        <input type="text" id="batch-number" placeholder="Optional">
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-success" disabled> Auf Tag Schreiben</button>
+                        <button type="button" id="btn-save-db" class="btn btn-info" disabled>In Datenbank Speichern</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Tag Database Section -->
+            <section class="card">
+                <h2>💾 Tag Datenbank</h2>
+                <div class="button-group">
+                    <button id="btn-refresh-db" class="btn btn-secondary">Aktualisieren</button>
+                    <button id="btn-export-db" class="btn btn-info">Exportieren</button>
+                </div>
+                <div id="tag-list" class="tag-list">
+                    <p class="empty-message">Keine Tags in der Datenbank</p>
+                </div>
+            </section>
+
+            <!-- Parser Section -->
+            <section class="card">
+                <h2>🔍 Protocol Parser</h2>
+                <div class="form-group">
+                    <label for="raw-hex">Raw Hex-Daten:</label>
+                    <textarea id="raw-hex" rows="6" placeholder="Hex-Daten hier einfügen (z.B. aus Tag-Dump)"></textarea>
+                </div>
+                <div class="button-group">
+                    <button id="btn-parse" class="btn btn-primary">Analysieren</button>
+                    <button id="btn-clear-parse" class="btn btn-secondary">Löschen</button>
+                </div>
+                <div id="parse-result" class="result-area" style="display:none;">
+                    <h3>Parse-Ergebnis:</h3>
+                    <pre id="parse-output"></pre>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Creality CFS NFC Tools &copy; 2024 | <a href="https://github.com/KaramellPraline/cfs-nfc-tools" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
